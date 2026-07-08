@@ -1,0 +1,8 @@
+{
+  "name": "Urjacon Solar",
+  "description": "Premium rooftop solar company website with instant savings calculator, products showcase, solar processes, and PM Surya Ghar subsidy details.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
