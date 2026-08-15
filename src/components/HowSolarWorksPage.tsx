@@ -1,3 +1,4 @@
+/// <reference types="react" />
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Sun, ArrowRight, Zap, RefreshCw, Home, ShieldCheck, TrendingDown, ArrowDownCircle } from 'lucide-react';
@@ -118,9 +119,10 @@ export default function HowSolarWorksPage() {
                 className="absolute inset-0 w-full h-full object-cover"
                 referrerPolicy="no-referrer"
                 loading="lazy"
-                onError={(e) => {
-                  e.currentTarget.onerror = null;
-                  e.currentTarget.src = "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&q=80&w=800";
+                onError={(e: React.SyntheticEvent<HTMLImageElement, Event>) => {
+                  const target = e.currentTarget as HTMLImageElement;
+                  target.onerror = null;
+                  target.src = "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&q=80&w=800";
                 }}
               />
               {/* Overlapping spotlight overlay */}
@@ -170,14 +172,14 @@ export default function HowSolarWorksPage() {
                 {/* Bottom Stepper actions */}
                 <div className="flex items-center justify-between mt-6">
                   <button
-                    onClick={() => setActiveStep((prev) => (prev > 0 ? prev - 1 : steps.length - 1))}
+                    onClick={() => setActiveStep((prev: number) => (prev > 0 ? prev - 1 : steps.length - 1))}
                     className="text-xs font-mono font-bold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white cursor-pointer"
                   >
                     &larr; Prev Step
                   </button>
 
                   <button
-                    onClick={() => setActiveStep((prev) => (prev < steps.length - 1 ? prev + 1 : 0))}
+                    onClick={() => setActiveStep((prev: number) => (prev < steps.length - 1 ? prev + 1 : 0))}
                     className="bg-amber-500 hover:bg-amber-600 active:scale-95 text-slate-950 px-5 py-2.5 rounded-xl text-xs font-bold font-mono tracking-wider flex items-center gap-1 cursor-pointer"
                   >
                     Next Sequence <ArrowRight className="h-3.5 w-3.5" />
